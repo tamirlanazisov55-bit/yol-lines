@@ -197,8 +197,8 @@ function lineGuides(type,W,H,seed){
   if(type==="Wave"){const c=1.2+r()*1.6,ph=r()*TAU,am=.1+r()*.1,p=[];for(let i=0;i<=90;i++){const t=i/90;p.push([lerp(-.03,1.03,t)*A,(.5+Math.sin(ph+t*TAU*c)*am+Math.sin(ph*2+t*TAU*c*.5)*am*.35)*B])}return[guide(flip(p),false,96)]}
   if(type==="Arc"){const R=Math.min(W,H)*(.27+r()*.07),sq=.95+r()*.4,tilt=(r()-.5)*.3,span=Math.PI*(1+r()*.12),p=[];for(let i=0;i<=80;i++){const a=-Math.PI/2+(i/80-.5)*span,x=Math.cos(a)*R,y=Math.sin(a)*R*sq;p.push([W/2+x*Math.cos(tilt)-y*Math.sin(tilt),H/2+R*sq*.45+x*Math.sin(tilt)+y*Math.cos(tilt)])}return[guide(p)]}
   if(type==="Loop"){const k=2+Math.floor(r()*3),rad=(.19+r()*.05)*B,p=[],tilt=(r()-.5)*.22;for(let i=0;i<=240;i++){const t=i/240,a=TAU*k*t-Math.PI/2,e=Math.sin(Math.PI*t)**.7;p.push([lerp(-.03,1.03,t)*A-Math.cos(a)*rad*(k===2?2:1.45)*e,(.5+tilt*(t-.5))*B+Math.sin(a)*rad*e+rad*.3])}return[guide(flip(p),false,150)]}
-  const cols=(tall?3:5)+Math.floor(r()*3),pw=W/cols,ph=pw*(1.5+r()*.7),sq=.4+r()*1.5,shift=r()*ph,g=[];
-  for(let c=-1;c<=cols+1;c++){const p=[];const s=c%2?1:-1;for(let i=0;i<=260;i++){const y=lerp(-.03,1.03,i/260)*H,q=Math.cos((y+shift)/ph*TAU);p.push([c*pw+s*Math.tanh(sq*q)/Math.tanh(sq)*pw*.36,y])}g.push(guide(p,false,190))}
+  const cols=(tall?3:5)+Math.floor(r()*3),pw=W/cols,ph=pw*(1.5+r()*.7),sq=.3+r()*1.4,shift=r()*ph,g=[];
+  for(let c=-1;c<=cols+1;c++){const p=[];const s=c%2?1:-1;for(let i=0;i<=260;i++){const y=lerp(-.03,1.03,i/260)*H,q=Math.cos((y+shift)/ph*TAU);p.push([c*pw+s*Math.tanh(sq*q)/Math.tanh(sq)*pw*.36,y])}const q=guide(p,false,190);q.nor=q.nor.map(()=>[1,0]);q.bend=q.bend.map(()=>0);g.push(q)}
   return g;
 }
 const hidden=document.createElementNS(NS,"svg");hidden.setAttribute("style","position:absolute;width:0;height:0;visibility:hidden");document.body.append(hidden);
