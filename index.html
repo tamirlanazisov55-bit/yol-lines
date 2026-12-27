@@ -219,7 +219,7 @@ function build(){
   gs.forEach((g,i)=>{const b=g.box,span=Math.hypot(b[2]-b[0],b[3]-b[1]);let u=unit,p=P,s=S.seed+i*37;
     if(S.mode==="Icons"){const rel=clamp(span/(m*P.size/100*.7),.16,1);u=unit*rel**.8;p={...P,count:Math.max(1,Math.round(P.count*lerp(.35,1,rel)))}}
     if(S.mode==="Lines"&&S.type==="Ornament")s=S.seed;
-    if(S.mode==="Draw")centre=[(b[0]+b[2])/2,(b[1]+b[3])/2];
+    if(S.mode==="Draw"){centre=[(b[0]+b[2])/2,(b[1]+b[3])/2];u=unit*Math.min(1,g.len/(m*.7))}
     all.push(...strands(g,p,u,s,centre,edge,S.mode==="Icons"))});
   const w=P.weight/10*m/1000;
   return{W,H,paths:all.map(a=>({d:a.d,w:+(a.w*w).toFixed(2)}))};
